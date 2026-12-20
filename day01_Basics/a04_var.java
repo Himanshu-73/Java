@@ -1,4 +1,4 @@
-package day_01_Basics;
+package day01_Basics;
 class a4 {
     //var is a feature introduced in Java 10 that allows for local variable type inference.
     public static void main(String[] args) {

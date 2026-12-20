@@ -1,4 +1,4 @@
-package day_01_Basics;
+package day01_Basics;
 class a5 {
     public static void main(String[] args) {
         int num1=25;

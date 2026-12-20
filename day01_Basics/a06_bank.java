@@ -1,4 +1,4 @@
-package day_01_Basics;
+package day01_Basics;
 import java.util.Scanner;
 class a6Project {
     public static void main(String[] args) {

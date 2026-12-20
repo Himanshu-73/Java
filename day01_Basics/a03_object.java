@@ -1,4 +1,4 @@
-package day_01_Basics;
+package day01_Basics;
 class a3 {
     void get(){
         System.out.println("Hello");
