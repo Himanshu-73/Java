@@ -1,0 +1,290 @@
+Spring Framework
+
+    User       --Request-->  server
+I/P Browser    <--Response--
+client/User   < Http Request 
+
+---> Browser
+----> Mobile App
+---> React JS/Project
+---> postman console
+
+GET , POST, PUT, DELETE, PATCH
+
+Headers -> key:Value
+post/begin
+content-type: application/json
+email: abc@gmail.com    
+(Key:Value)
+
+SOcket :-
+read the i/p stream
+Pass the request to the server
+map the method
+if (endpoint.equals("/getUser")) {
+    // call the method
+    getUser();
+}
+
+
+1997 -> Java enterprise edition (J2EE) servlets -> It runs on server container (Tomcat, Jetty, Underbow, JBoss, Weblogic, Websphere)
+Core -> object
+Spring -> Beans
+
+Mapping 
+-> Call the URL
+-> Byte code reading    |
+-> HTTP response        |-> Servlets
+-> Multithreading       |
+
+Spring Data
+If you want to connect Java proxy to the database, we use JDBC.
+JPA (Java Persistence API) is a specification for accessing, persisting, and managing data between Java objects and a relational database. 
+(DO not write SQL queries in the code,It's like a rulebook for developers to follow)
+It implements Hibernation   JPA -> Hibernation -> JDBC
+Microservicesis a software design approach in which a large application is divided into smaller, independent services.Each service manage
+a specific business functionality and communicates with other services through APIs
+
+Concept of IOC:
+Class 1 s object is obj1 which is linked with class 2 s object obj2. If class 1 is dependent on class 2, then class 1 will create the object of class 2. 
+but if we use IOC, then class 1 will not create the object of class 2. Instead, it will be injected by the framework. This is called Inversion of Control (IOC).
+
+1.XML based configuration
+2.Annotation based configuration
+3.Java based configuration
+//Noraml dependency
+    b1          Inject -3 const,field, setter
+        config
+            bean
+                class="B"
+                id="b1"
+
+//Circular Dependency
+Occurs when two or more beans are interdependent on each other.
+EIther directly or indirectly, by creating a circular dependency cycle.
+Main 
+    |
+    |---> Class A
+    |       |
+    |       |---> Class B
+    |               |
+    |               |---> Class A
+
+Method 1 : Annotation-based Configuration
+@Lazy - It delays resolving the dependency by injecting a proxy. This can help resolve certain circular dependency, but does not remove the underlying
+design problem.
+
+Method 2: Using setter injection
+
+Method 3: redesigning the application
+
+Spring lifecycle
+The spring bean lifecycle refers to the exact sequence of phases a bean goes through from the moment
+it is loaded and instantiated by the Spring container until it is destroyed. 
+Steps:
+1. Load and instantiate the bean
+2. Populate properties
+3. aware hooks
+4. Initalization callbacks
+5. Destruction callbacks
+
+1.) a. Load Bean definition
+    b. Bean instantiation
+    c. Populate properties
+
+2.) Aware Callback->
+    a. BeanNameAware
+     b. BeanFactoryAware
+     c. ApplicationContextAware
+
+3.) Initialization Callback->
+    a.@postconstruct
+    b. Initializing Bean
+    c. Custom init method
+
+4.) Ready for Action 
+    -> Bean is ready to use 
+
+5.) Destruction Callback->
+    a. @PreDestroy
+    b. Custom destroy method
+
+IOC COntainer starts -> Read configuration -> Read Bean def  -> Instantiate objects  -> Depnedency injection
+
+Spring XML Configuration
+DI (Dependency Injection)  - i) Constructor Injection
+                        ii) Setter Injection
+                        iii) Field Injection
+IOC (Inversion of control)
+Annotations - context based
+            - XML based
+
+Spring XML Configuration means defining objects(beans) and their dependencies inside any XML file usually names as beans.xml. We use it instead of
+@Component
+@Autowired
+@Configuration
+
+07-11-2026
+Spring Boot CRUD Project
+CRUD operations are the four basic functions of persistent storage. CRUD is an acronym that stands for Create, Read, Update, and Delete.
+POST, GET, PUT, DELETE are the four HTTP methods that correspond to the CRUD operations.
+Port and socket are two different ways of communication between client and server. A port is a logical construct that allows multiple applications to share a single physical network connection. 
+Socket is a software abstraction that provides a way for applications to communicate with each other over a network.
+
+Port -> a logical no. used to identifying a specific process to which a network
+identifoed port no. 8080
+Socket-> 
+IP address + port no. = socket
+IP Address indentifies the computer 
+port identifies the application or service
+socket provides the communication endpoint used to exchhange data.
+EndPoint: A complete URL that MAPs the method
+
+Postman -> Conntroller -> service -> repository -> DB
+
+@Entity : in Spring boot @ Entity is a JPA (Jakarta Persistence API) annotation used to convert a JAVA class into databse entity(Table).
+It tells Spring Data JPA/Hibernate that the class represents a table in the class.
+
+Java Class = Data base table
+Class avr = Table column
+Java Object = Table Record(row)
+/////////////
+1. Create -> POST -> api/students
+2. Read one Record -> GET -> api/students/{id}
+3. Read all -> GET -> api/students
+4.Update -> PUT -> api/students/{id}
+5. Delete -> DELETE -> api/students/{id}
+
+Some developers also write it like
+
+1. Create -> POST -> api/students/create
+2. Read one Record -> GET -> api/students/get/{id}
+3. Read all -> GET -> api/students/getAll
+4.Update -> PUT -> api/students/update/{id}/
+5. Delete -> DELETE -> api/students/delete/{id}
+
+09-11-2026
+
+SQL Query --> methods(Spring JPA)
+Create -> save()-> insert into student();
+Read All-> findAll()--> select * from...;
+Read One-> findById()--> select * from... where id = ?;
+Delete -> deleteById()--> delete from student where id = ?;
+update --> save(); --> existsbyID();
+
+20-11-2026
+
+Web Application -> Java 
+
+Client <--HTTP Request---> Server
+Postman    port 8080 Servlets
+
+Java product  -> .class  - > object  - > java .net problem 
+
+Method Name _> GET 
+endpoint -> /hello
+headers -> 
+Body->
+1. Read row HTTP text
+2. Parse the URL 
+3. Parse the headers
+4. parse Query Parameters
+5. Parse the body request.
+6. Identify Get, Post, Put, Delete, Patch
+7. Create Response Text
+8. Add status Code
+9. Add Response Headers
+10 Send Response back to Browser
+11. Manage multiple Users at same time.
+12. Manage Threads
+13. Keep the server running continuously --> 24*7*365
+
+21-11-2026
+
+DTO - Data Transfer Object
+DTO is a design pattern used to transfer data between software application subsystems. 
+
+We are building a project - DB/JPA/Controller/Service/Repository/DTO
+Student -> Create databse student;
+    use Student;
+    create table...
+    POST/GET/PATCH/DELETE
+    DB Connection - XAMPP
+    Connections String : com.jdbc::mysql
+    {
+        "name":"abc",
+        "age":20,
+    }
+    Client
+    ->Controller (Handles HTTP req and send HTTP response)
+    -> Service  (Contain business logic)
+    -> Repository (Communicates with DB Table)
+    -> Entity (Represnts a database table)
+    -> Layer  (Main Responsibility of each layer)
+
+23-11-26
+Filter in Spring Boot
+A filter is an object that performs filtering tasks on either the request to a resource, the response from a resource, or both. 
+
+Client <-----> Dispatch servlet <----->  (Controller <-----> Service <-----> Repository <-----> DB)
+
+WHy do we need Filters?
+A typical request in a Spring Boot application
+May appear to this flow:
+Client / Browsers / Postman
+        |
+Spring Boot Application
+        |
+    Controller Method
+        |
+    Response
+
+But in a real application the request does not directly reaches to Controller method.
+Before executing to the controller the application may need to perform 
+1. Logging the request URL.
+2. Checking an authentication token.
+3. Blocking suspicious requests.
+4. Measuring Request execution time.
+5. Adding Comon response headers.
+6.Apply Character encoding to the request and response.
+7. Creating a request or tracer id
+
+Filter LifeCycle
+Init()
+doFilter()
+Destory()
+
+Servlets Request-> HTTP -> httpservletRequest
+Servlet Response -> HTTP -> httpservletResponse
+Filters
+httpServletRequest - httpServletResponse
+
+24-11-26
+Spring Boot Security
+MFA is a security system that requires more than one method of authentication from independent categories of credentials to verify the user's identity for a login or other transaction.
+
+Spring Boot Security Measures:
+Identity - may be a user of an autonmous job, a service, or a device. (Identity is a conceptual term)
+Credentials - information used to verify the identity of a user
+Principal - An active Identity is called Prinicipal. It is an entity that can be authenticated by the system.
+Authorities - The set of permissions that a principal has.
+Authentication
+Security Context
+SecurityContextHolder
+
+(ScreenShot - 104, 105)
+
+26-11-26
+
+dispatch servlets -> dto -> controller -> server -> repository -> DB
+
+UserDetails:
+Public interface Userdetails{
+    String getUsername();
+    String getPassword();
+Collection<? extends GrantedAuthority> getAuthorities();
+Boolean isAccountExpired();
+Boolean isAccountNonLocked();
+Boolean isCredentialsNonExpired();
+Boolean isEnabled();
+}
